@@ -1,0 +1,32 @@
+# 키스토어 · 서명 파일 — 절대 커밋 금지
+*.jks
+*.keystore
+*.p12
+*.pfx
+signing-key-info.txt
+*keystore*.txt
+keystore.properties
+
+# 비밀값
+.env
+.env.*
+*.pem
+*.key
+
+# 로컬 빌드 · 의존성 산출물
+node_modules/
+android/
+ios/
+.gradle/
+build/
+dist/
+*.aab
+*.apk
+*.idsig
+
+# OS · 편집기
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

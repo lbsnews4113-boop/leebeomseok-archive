@@ -1,0 +1,13 @@
+{
+  "appId": "kr.mediaon.leebeomseok",
+  "appName": "이범석 아카이브",
+  "webDir": "www",
+  "backgroundColor": "#0b1220",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#0b1220",
+    "allowMixedContent": false
+  }
+}
