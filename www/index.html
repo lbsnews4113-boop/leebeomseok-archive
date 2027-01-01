@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="이범석 아카이브">
 <meta name="application-name" content="이범석 아카이브">
-<meta name="description" content="기자·작가 이범석의 SNS 9곳, 수노 공개곡 35곡, 부크크 도서, 의뢰·강의를 한 앱에">
+<meta name="description" content="기자·작가 이범석의 SNS 9곳, 수노 공개곡 35곡, 인터넷 서점 판매 도서, 의뢰·강의를 한 앱에">
 <title>이범석 아카이브 앱</title>
 <style>
 /* ─────────────────────────────────────────────────────────────
@@ -252,7 +252,7 @@ img{display:block;max-width:100%}
 }
 .section-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg, var(--line), transparent)}
 .section-title .cnt{font-family:var(--sans);font-weight:500;font-size:12.5px;color:var(--gold);letter-spacing:.03em}
-.section-note{margin:-6px 0 12px;font-size:12.5px;color:var(--cream-3)}
+.section-note{margin:-6px 0 12px;font-size:12.5px;color:var(--cream-3);word-break:keep-all}
 
 /* ── SNS ── */
 .blog-list{display:flex;flex-direction:column;gap:12px}
@@ -844,7 +844,7 @@ select.ctl option{background:#111b2e;color:var(--cream)}
           <span class="mb-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C10.4 4.9 8.2 4.2 4.5 4.2v14.2c3.7 0 5.9.7 7.5 2 1.6-1.3 3.8-2 7.5-2V4.2c-3.7 0-5.9.7-7.5 2Z"/><path d="M12 6.2v14.2"/></svg>
           </span>
-          <span class="mb-txt"><strong>출간 도서 보기</strong><small>부크크 판매 6권 · 출간 예정 3권</small></span>
+          <span class="mb-txt"><strong>출간 도서 보기</strong><small>인터넷판매 중 6권 · 출간 예정 3권</small></span>
           <span class="mb-arrow" aria-hidden="true">›</span>
         </button>
       </nav>
@@ -885,14 +885,14 @@ select.ctl option{background:#111b2e;color:var(--cream)}
             <span class="inq-sub">기업 · 개인 · 아카이브</span>
           </button>
 
-          <button class="inq-card" type="button" data-inq="개인앱 제작 의뢰" aria-label="개인앱 제작 의뢰서 작성">
+          <button class="inq-card" type="button" data-inq="어플 제작 의뢰" aria-label="어플 제작 의뢰서 작성">
             <span class="inq-top">
               <span class="inq-ico" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.6"/><path d="M11 17.6h2"/></svg>
               </span>
               <span class="inq-go" aria-hidden="true">›</span>
             </span>
-            <span class="inq-name">개인앱 제작 의뢰</span>
+            <span class="inq-name">어플 제작 의뢰</span>
             <span class="inq-sub">프로필 · 포트폴리오 · 업무앱</span>
           </button>
         </div>
@@ -981,7 +981,8 @@ select.ctl option{background:#111b2e;color:var(--cream)}
     <div class="wrap">
       <p class="lede">책을 고르면 소개와 <b>내지 미리보기</b>, 그리고 <b>구매 버튼</b>이 이어집니다.</p>
 
-      <h3 class="section-title">부크크 판매 중 <span class="cnt">6권</span></h3>
+      <h3 class="section-title">인터넷판매 중 <span class="cnt">6권</span></h3>
+      <p class="section-note">영풍문고 · 교보문고 · 알라딘 등 인터넷 서점 6곳에서 판매 중입니다.</p>
       <div class="book-list" id="saleList"></div>
 
       <h3 class="section-title">출간 준비 · 예정 <span class="cnt">3권</span></h3>
@@ -1026,7 +1027,7 @@ select.ctl option{background:#111b2e;color:var(--cream)}
               <option value="도서대필(자서전 등)">도서대필(자서전 등)</option>
               <option value="홍보/마케팅 대행">홍보/마케팅 대행</option>
               <option value="홈페이지 제작 의뢰">홈페이지 제작 의뢰</option>
-              <option value="개인앱 제작 의뢰">개인앱 제작 의뢰</option>
+              <option value="어플 제작 의뢰">어플 제작 의뢰</option>
             </select>
           </div>
 
@@ -1473,21 +1474,21 @@ const BOOKS = [
    cover:'assets/books/walked-with-god.jpg', url:'', previews:[],
    desc:[
      '성경의 이야기를 한 편의 대하드라마처럼 엮은 장편소설. 믿음이 없는 독자도 쉽게 읽히도록 4부 20장으로 썼습니다.',
-     '아직 부크크에 출간되지 않았습니다. 출간되면 이곳에 구매 버튼이 열립니다.'
+     '아직 출간되지 않았습니다. 출간되면 이곳에 구매 버튼이 열립니다.'
    ]},
   {id:'yosan', t:'이범석의 팔도유람 요산요주', sub:'전통주를 따라 떠나는 여행',
    k:'에세이 · 여행', date:'출간 예정', pages:'', isbn:'', spec:'', status:'soon',
    cover:'assets/books/yosan.jpg', url:'', previews:[], draft:true,
    desc:[
      '전국의 전통주와 그 술이 빚어지는 고장을 찾아가는 여행 에세이.',
-     '아직 부크크에 출간되지 않았습니다(예비 표지). 출간되면 이곳에 구매 버튼이 열립니다.'
+     '아직 출간되지 않았습니다(예비 표지). 출간되면 이곳에 구매 버튼이 열립니다.'
    ]},
   {id:'kpop', t:'미디어로 본 K-POP 역사', sub:'미디어의 변화로 읽는 K팝의 역사',
    k:'인문 · 미디어', date:'출간 예정', pages:'', isbn:'', spec:'', status:'soon',
    cover:'assets/books/kpop.jpg', url:'', previews:[], draft:true,
    desc:[
      '미디어의 변화로 읽는 K팝의 역사.',
-     '아직 부크크에 출간되지 않았습니다(예비 표지). 출간되면 이곳에 구매 버튼이 열립니다.'
+     '아직 출간되지 않았습니다(예비 표지). 출간되면 이곳에 구매 버튼이 열립니다.'
    ]}
 ];
 
@@ -1624,7 +1625,7 @@ document.getElementById('songList').innerHTML = SONGS.map((s, i) => {
 /* ───────────── 도서 렌더 ───────────── */
 function bookRow(b){
   const isSale = b.status === 'sale';
-  const badge = isSale ? '부크크 판매 중' : (b.status === 'prep' ? '출간 준비 중' : '출간 예정');
+  const badge = isSale ? '인터넷판매 중' : (b.status === 'prep' ? '출간 준비 중' : '출간 예정');
   const line = isSale
     ? `<span class="price">${b.price}</span><span class="badge">${badge}</span>`
     : `<span class="badge dim">${badge}</span>`;
@@ -1655,11 +1656,11 @@ function openBook(id){
   const statusLine = isSale
     ? `<div class="price-card">
          <div><span class="now">${b.price}</span></div>
-         <div class="note">정가<br>부크크(BOOKK) 기준</div>
+         <div class="note">정가<br>기준</div>
        </div>`
     : `<div class="price-card">
          <div><span class="now" style="font-size:19px">${b.status === 'prep' ? '출간 준비 중' : '출간 예정'}</span></div>
-         <div class="note">부크크에 아직 등록되지 않았습니다.<br>${b.draft ? '예비 표지' : '표지·정보는 출간 시 바뀔 수 있어요'}</div>
+         <div class="note">아직 인터넷 서점에 등록되지 않았습니다.<br>${b.draft ? '예비 표지' : '표지·정보는 출간 시 바뀔 수 있어요'}</div>
        </div>`;
 
   const previews = b.previews || [];
@@ -1673,7 +1674,7 @@ function openBook(id){
             <span class="pg">${i < 6 ? (i+1) + ' / 6' : (b.extraLabel || '펼침')}</span>
           </button>`).join('')}
       </div>
-      <p class="hint">부크크에 공개된 내지입니다. 이미지를 누르면 크게 볼 수 있어요.</p>
+      <p class="hint">공개된 내지입니다. 이미지를 누르면 크게 볼 수 있어요.</p>
     </section>` : `
     <section class="detail-sec">
       <h3>미리보기</h3>
@@ -1704,14 +1705,14 @@ function openBook(id){
 
   const buy = isSale
     ? `<div class="buybar">
-         <a class="buy" href="${b.url}" target="_blank" rel="noopener">부크크에서 구매하기 · ${b.price} ↗</a>
+         <a class="buy" href="${b.url}" target="_blank" rel="noopener">구매하기 (부크크) · ${b.price} ↗</a>
        </div>
-       <p class="pod-note">부크크 주문제작(POD) 도서 · 영업일 기준 2~8일 이내 제작·배송. 국내 서점(교보·예스24 등)과는 별개로 부크크 서점에서만 열리는 링크입니다.</p>`
+       <p class="pod-note">영풍문고 · 교보문고 · 알라딘 등 인터넷 서점 6곳에서 판매 중인 도서입니다. 아래 버튼은 부크크(BOOKK) 주문제작(POD) 페이지로 연결되며, 영업일 기준 2~8일 이내 제작·배송됩니다.</p>`
     : `<div class="buybar">
          <span class="buy off">${b.status === 'prep' ? '출간 준비 중' : '출간 예정'} · 구매 준비 중</span>
          <a class="buy alt" href="${naverUrl(b)}" target="_blank" rel="noopener">네이버 검색 ↗</a>
        </div>
-       <p class="pod-note">아직 부크크 판매 링크가 없습니다. 위 버튼은 네이버 도서 검색으로 연결합니다(로그인 불필요).</p>`;
+       <p class="pod-note">아직 출간 전이라 판매 링크가 없습니다. 위 버튼은 네이버 도서 검색으로 연결합니다(로그인 불필요).</p>`;
 
   detailBody.innerHTML = `
     <div class="detail-hero">
