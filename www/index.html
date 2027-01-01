@@ -713,11 +713,11 @@ select.ctl option{background:#111b2e;color:var(--cream)}
 .adm-stat.alert strong{color:#f0b58a}
 
 .adm-tools{margin-top:14px;display:flex;flex-direction:column;gap:8px}
-.adm-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.adm-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .adm-tab{
-  min-height:46px;padding:0 6px;border-radius:13px;cursor:pointer;white-space:nowrap;
+  min-height:46px;padding:3px 4px;border-radius:13px;cursor:pointer;white-space:normal;line-height:1.22;
   border:1px solid var(--line-soft);background:rgba(244,236,220,.04);
-  color:var(--cream-2);font-size:14px;font-weight:700;letter-spacing:.01em;
+  color:var(--cream-2);font-size:13px;font-weight:700;letter-spacing:.01em;
   transition:background .2s,border-color .2s,color .2s;
 }
 .adm-tab span{font-size:12px;font-weight:600;color:var(--cream-3);margin-left:2px}
@@ -775,6 +775,73 @@ select.ctl option{background:#111b2e;color:var(--cream)}
 .adm-save[disabled]{opacity:.55;cursor:default}
 .adm-save-msg{font-size:12.5px;line-height:1.4;color:var(--gold-hi)}
 .adm-save-msg.fail{color:#f0a594}
+
+/* ── v2.1 알림·관리자 탭 (알림관리자 · 최대 10명) ── */
+#admTabNotifyCnt{display:block;margin-left:0}
+.adm-nfy{display:flex;flex-direction:column;gap:12px}
+.adm-nfy-card{border-radius:18px;border:1px solid var(--line-soft);padding:14px 14px 12px;background:linear-gradient(160deg, rgba(244,236,220,.075), rgba(244,236,220,.025));box-shadow:0 12px 26px rgba(0,0,0,.24), inset 0 1px 0 rgba(244,236,220,.06)}
+.adm-nfy-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.adm-nfy-head > div{min-width:0}
+.adm-nfy-kicker{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--cream-3)}
+.adm-nfy-count{margin:2px 0 0;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.25;color:var(--gold-hi);letter-spacing:.02em}
+.adm-nfy-count b{font-size:26px}
+.adm-nfy-count span{font-family:var(--sans);font-size:11.5px;font-weight:600;color:var(--cream-3);margin-left:6px;letter-spacing:.01em}
+.adm-nfy-channels{margin:10px 0 0;font-size:13px;font-weight:700;line-height:1.5;color:#a9d3a2;word-break:keep-all}
+.adm-nfy-kakao{margin:3px 0 0;font-size:12px;line-height:1.5;color:var(--cream-3);word-break:keep-all;overflow-wrap:anywhere}
+.adm-nfy-msg{margin:0;padding:9px 12px;border-radius:13px;font-size:13px;font-weight:700;line-height:1.55;color:var(--gold-hi);background:rgba(201,162,94,.12);border:1px solid var(--line);word-break:keep-all}
+.adm-nfy-msg.fail{color:#f0a594;background:rgba(229,143,122,.12);border-color:rgba(229,143,122,.4)}
+.adm-nfy-item{border-radius:18px;border:1px solid var(--line-soft);padding:13px 14px 12px;background:linear-gradient(160deg, rgba(244,236,220,.075), rgba(244,236,220,.025));box-shadow:0 12px 26px rgba(0,0,0,.24), inset 0 1px 0 rgba(244,236,220,.06)}
+.adm-nfy-item.primary{border-color:var(--gold)}
+.adm-nfy-item.off{opacity:.72}
+.adm-nfy-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.adm-nfy-item-top > div{min-width:0}
+.adm-nfy-tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--line-soft);color:var(--cream-2)}
+.adm-nfy-tag.gold{color:#1a130a;background:linear-gradient(180deg, var(--gold-hi), var(--gold) 66%, #b08845);border-color:transparent}
+.adm-nfy-name{margin:6px 0 0;font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.3;letter-spacing:.02em;color:var(--cream);word-break:keep-all}
+.adm-nfy-sub{margin:3px 0 0;font-size:13px;font-weight:600;line-height:1.55;color:var(--cream-2);word-break:keep-all;overflow-wrap:anywhere}
+.adm-nfy-pill{flex:none;display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.02em}
+.adm-nfy-pill.on{color:#1a130a;background:linear-gradient(180deg, var(--gold-hi), var(--gold) 70%, #b08845)}
+.adm-nfy-pill.off{color:var(--cream-3);border:1px solid var(--line-soft);background:rgba(244,236,220,.04)}
+.adm-nfy-meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;margin:10px 0 0}
+.adm-nfy-meta dt,.adm-nfy-meta dd{margin:0;padding:6px 0;border-bottom:1px solid var(--line-soft);font-size:13px;line-height:1.5}
+.adm-nfy-meta dt{color:var(--cream-3);font-size:12px;padding-right:12px;white-space:nowrap}
+.adm-nfy-meta dd{color:var(--cream);text-align:right;word-break:break-word;overflow-wrap:anywhere}
+.adm-nfy-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.adm-nfy-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:13px;border:1px solid var(--line-soft);background:rgba(244,236,220,.05);cursor:pointer;font-size:13px;font-weight:700;letter-spacing:.01em;color:var(--gold-hi);transition:background .2s,transform .1s}
+.adm-nfy-btn:active{transform:scale(.97);background:rgba(201,162,94,.14)}
+.adm-nfy-btn.primary{border:none;color:#1a130a;background:linear-gradient(180deg, var(--gold-hi), var(--gold) 62%, #b08845);box-shadow:0 8px 18px rgba(201,162,94,.24), inset 0 1px 0 rgba(255,255,255,.35)}
+.adm-nfy-btn.block{width:100%;min-height:48px;font-size:14.5px}
+.adm-nfy-btn.small{min-height:38px;padding:0 10px;font-size:12px;margin-left:6px}
+.adm-nfy-btn[disabled]{opacity:.5;cursor:default}
+.adm-nfy-confirm{margin-top:10px;padding:10px 12px;border-radius:13px;border:1px solid rgba(229,143,122,.4);background:rgba(229,143,122,.12);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;font-weight:700;color:#f0b58a;line-height:1.5}
+.adm-nfy-confirm span{flex:1 1 100%}
+.adm-nfy-form{border-radius:18px;border:1px solid var(--line);padding:14px;background:rgba(244,236,220,.06);display:flex;flex-direction:column;gap:10px}
+.adm-nfy-form h3{margin:0;font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.02em;color:var(--cream)}
+.adm-nfy-field{min-width:0}
+.adm-nfy-field > label{display:block;font-size:12.5px;font-weight:600;color:var(--cream-2);margin-bottom:5px}
+.adm-nfy-input{width:100%;min-height:46px;padding:8px 12px;font-size:15px;border-radius:12px}
+.adm-nfy-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.adm-nfy-hint{margin:6px 0 0;font-size:11.8px;line-height:1.55;color:var(--cream-3);word-break:keep-all}
+.adm-nfy-checks{display:flex;flex-wrap:wrap;gap:7px}
+.adm-nfy-check{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line-soft);background:rgba(244,236,220,.04);font-size:13px;font-weight:700;color:var(--cream-2);cursor:pointer}
+.adm-nfy-check.is-on{border-color:var(--gold);background:rgba(201,162,94,.16);color:var(--gold-hi)}
+.adm-nfy-check input{width:17px;height:17px;accent-color:var(--gold)}
+.adm-nfy-switch{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13.5px;font-weight:700;color:var(--cream)}
+.adm-nfy-switch input{width:20px;height:20px;accent-color:var(--gold)}
+.adm-nfy-form-actions{display:flex;gap:8px;flex-wrap:wrap}
+.adm-nfy-form-actions .adm-nfy-btn{flex:1 1 auto;min-height:46px}
+.adm-nfy-test{margin-top:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line-soft);background:rgba(11,18,32,.5);font-size:12.8px;line-height:1.55}
+.adm-nfy-trow{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed var(--line-soft)}
+.adm-nfy-trow:first-child{border-top:0}
+.adm-nfy-trow b{flex:none;font-weight:700;color:var(--cream)}
+.adm-nfy-trow span{text-align:right;min-width:0;color:var(--cream-2);overflow-wrap:anywhere}
+.adm-nfy-guide{border-radius:18px;border:1px solid var(--gold);padding:14px;background:linear-gradient(160deg, rgba(201,162,94,.16), rgba(201,162,94,.04));font-size:13px;line-height:1.65;color:var(--cream-2);word-break:keep-all}
+.adm-nfy-guide h3{margin:0 0 6px;font-family:var(--serif);font-weight:600;font-size:15.5px;letter-spacing:.02em;color:var(--gold-hi)}
+.adm-nfy-guide ul{margin:0;padding-left:16px}
+.adm-nfy-guide li{margin-top:5px}
+.adm-nfy-guide code{font-family:inherit;font-weight:700;color:var(--gold-hi)}
+.adm-nfy-guide-note{margin:9px 0 0;font-size:11.8px;color:var(--cream-3);overflow-wrap:anywhere}
+@media (max-width:359px){ .adm-nfy-row{grid-template-columns:1fr} }
 
 /* 결과 화면의 자동 접수 상태 */
 .send-box{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding:10px 14px;border-radius:14px;border:1px solid var(--line-soft);background:rgba(244,236,220,.04)}
@@ -1262,6 +1329,7 @@ select.ctl option{background:#111b2e;color:var(--cream)}
           <div class="adm-tabs" role="tablist" aria-label="명부 탭">
             <button type="button" class="adm-tab" id="admTabInq" role="tab" aria-selected="true" data-adm-tab="inquiry">제작대행의뢰 <span id="admTabInqCnt"></span></button>
             <button type="button" class="adm-tab" id="admTabLec" role="tab" aria-selected="false" data-adm-tab="lecture">단체강의요청 <span id="admTabLecCnt"></span></button>
+            <button type="button" class="adm-tab" id="admTabNotify" role="tab" aria-selected="false" data-adm-tab="notify">🔔 알림·관리자 <span id="admTabNotifyCnt"></span></button>
           </div>
           <div class="adm-toolrow">
             <button class="adm-tool" id="admRefresh" type="button">↻ 새로고침</button>
@@ -2297,6 +2365,15 @@ let admPin = '';              // 메모리에만 보관한다 (localStorage·ses
 let admTab = 'inquiry';
 let admData = null;           // { inquiry:[], lecture:[], summary:{} }
 let admLoading = false;
+/* v2.1 알림·관리자 탭 상태 */
+let admNotify = null;         // admin_notify_list 응답
+let admNotifyBusy = false;
+let admNotifyFormOpen = false;
+let admNotifyEditNo = 0;      // 0 이면 신규 추가, 그 외는 수정 중인 순번
+let admNotifyDelNo = 0;       // 삭제 확인 중인 순번
+let admNotifyTest = null;     // admin_notify_test 결과
+let admNotifyMsg = null;      // { text, fail }
+let admNotifyDraft = null;    // 저장 실패 시 입력값 임시 보관
 
 const admLockView = document.getElementById('admLock');
 const admDashView = document.getElementById('admDash');
@@ -2341,6 +2418,7 @@ function showAdminDash(){
   admListEl.textContent = '';
   admDashMessage('');
   renderAdmin();
+  if(!admNotify) admNotifyLoad();   // 알림관리자 카운터(1/10) 를 미리 불러 둡니다
 }
 function admLockMessage(msg){
   admLockMsg.textContent = msg || '';
@@ -2404,6 +2482,7 @@ admLockForm.addEventListener('submit', e => {
     adminSetBusy(false);
     if(res && res.ok){
       admPinInput.value = '';
+      admNotifyReset();
       showAdminDash();
     } else {
       admPin = '';
@@ -2413,13 +2492,14 @@ admLockForm.addEventListener('submit', e => {
 });
 document.getElementById('admRefresh').addEventListener('click', () => {
   if(!sheetEnabled()){ admDashMessage('아직 접수 서버가 연결되지 않았습니다.', true); return; }
-  adminFetchList().then(res => { if(res) renderAdmin(); });
+  adminFetchList().then(res => { if(res){ renderAdmin(); admNotifyLoad(); } });
 });
 document.getElementById('admLockBtn').addEventListener('click', () => {
   admPin = '';
   admData = null;
   admPinInput.value = '';
   admLockMessage('');
+  admNotifyReset();
   showAdminLock();
 });
 admTabBtns.forEach(b => b.addEventListener('click', () => {
@@ -2427,6 +2507,426 @@ admTabBtns.forEach(b => b.addEventListener('click', () => {
   renderAdmin();
 }));
 document.getElementById('adminOpen').addEventListener('click', openAdmin);
+
+
+/* ═════════════ v2.1 알림·관리자 탭 (알림관리자 · 최대 10명) ═════════════ */
+function admEsc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function admNotifyReset(){
+  admNotify = null; admNotifyBusy = false; admNotifyFormOpen = false; admNotifyEditNo = 0;
+  admNotifyDelNo = 0; admNotifyTest = null; admNotifyMsg = null; admNotifyDraft = null;
+}
+function admNotifyLoad(){
+  if(!sheetEnabled() || !admPin || admNotifyBusy) return Promise.resolve(null);
+  admNotifyBusy = true;
+  return postSheet({ type: 'admin_notify_list', pin: admPin }).then(res => {
+    admNotifyBusy = false;
+    if(!admPin) return null;
+    if(res && res.ok){
+      admNotify = res;
+      if(!admDashView.hidden){ if(admTab === 'notify') renderAdmin(); else updateAdminStats(); }
+      return res;
+    }
+    if(res && (res.error === 'INVALID_PIN' || res.error === 'TOO_MANY_ATTEMPTS' || res.error === 'ADMIN_PIN_NOT_SET')){
+      handleAdminError(res);
+      return null;
+    }
+    admNotify = { ok: false, error: (res && res.error) || 'ERROR', message: (res && res.message) || '' };
+    if(admTab === 'notify' && !admDashView.hidden) renderAdmin();
+    return res;
+  }).catch(() => {
+    admNotifyBusy = false;
+    adminError('서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.');
+    return null;
+  });
+}
+function admNotifyNewEl(tag, cls, text){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(text != null) n.textContent = text;
+  return n;
+}
+function admNotifyFocusForm(){
+  const f = document.getElementById('admNotifyForm'); if(!f) return;
+  try { f.scrollIntoView({ block:'center', behavior:'smooth' }); } catch(e){}
+  const n = f.querySelector('[data-nf="name"]');
+  if(n){ try { n.focus(); } catch(e2){} }
+}
+function admNotifyIsAuthErr(res){
+  const e = res && res.error;
+  return e === 'INVALID_PIN' || e === 'TOO_MANY_ATTEMPTS' || e === 'ADMIN_PIN_NOT_SET';
+}
+function buildAdmNotifyForm(){
+  const edit = admNotifyEditNo > 0 ? ((admNotify.admins || []).find(x => x.no === admNotifyEditNo) || null) : null;
+  const e = admNotifyDraft || edit || { name:'', phone:'', email:'', ntfyTopic:'', channels:'이메일+푸시', events:'전체', active:'Y', note:'' };
+  const form = admNotifyNewEl('div', 'adm-nfy-form');
+  form.id = 'admNotifyForm';
+  form.appendChild(admNotifyNewEl('h3', '', admNotifyEditNo > 0 ? '관리자 수정' : '관리자 추가'));
+
+  const mkInput = (id, key, type, value, placeholder) => {
+    const i = document.createElement('input');
+    i.className = 'ctl adm-nfy-input'; i.id = id; i.dataset.nf = key; i.type = type;
+    if(value) i.value = value;
+    if(placeholder) i.placeholder = placeholder;
+    i.autocomplete = 'off';
+    return i;
+  };
+  const mkField = (labelText, forId, inputEl) => {
+    const f = admNotifyNewEl('div', 'adm-nfy-field');
+    const l = admNotifyNewEl('label', '', labelText); l.htmlFor = forId; f.appendChild(l);
+    f.appendChild(inputEl);
+    return f;
+  };
+  const row1 = admNotifyNewEl('div', 'adm-nfy-row');
+  row1.appendChild(mkField('이름 *', 'nfName', mkInput('nfName', 'name', 'text', e.name, '예: 김알림')));
+  row1.appendChild(mkField('휴대폰번호 *', 'nfPhone', mkInput('nfPhone', 'phone', 'tel', e.phone, '010-1234-5678')));
+  form.appendChild(row1);
+  form.appendChild(mkField('이메일', 'nfEmail', mkInput('nfEmail', 'email', 'email', e.email, 'name@example.com')));
+
+  const topicField = admNotifyNewEl('div', 'adm-nfy-field');
+  const tl = admNotifyNewEl('label', '', 'ntfy 푸시 토픽 (무료)'); tl.htmlFor = 'nfTopic'; topicField.appendChild(tl);
+  const topicInput = mkInput('nfTopic', 'topic', 'text', e.ntfyTopic, '예: mabeul-archive-7k3q');
+  topicInput.setAttribute('autocapitalize', 'off'); topicInput.spellcheck = false;
+  topicField.appendChild(topicInput);
+  const th = admNotifyNewEl('p', 'adm-nfy-hint', '휴대폰 ntfy 앱에서 같은 토픽 이름을 구독하면 무료 푸시가 옵니다. 영문·숫자·-·_ 만. ');
+  const genB = admNotifyNewEl('button', 'adm-nfy-btn small', '토픽 이름 만들기');
+  genB.type = 'button'; genB.dataset.nact = 'topicgen';
+  th.appendChild(genB);
+  topicField.appendChild(th);
+  form.appendChild(topicField);
+
+  const chField = admNotifyNewEl('div', 'adm-nfy-field');
+  chField.appendChild(admNotifyNewEl('label', '', '받는 방법'));
+  const chWrap = admNotifyNewEl('div', 'adm-nfy-checks');
+  ['이메일', '푸시'].forEach(k => {
+    const lab = admNotifyNewEl('label', 'adm-nfy-check');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.dataset.nf = 'ch'; cb.value = k;
+    cb.checked = String(e.channels || '').indexOf(k) >= 0;
+    lab.classList.toggle('is-on', cb.checked);
+    lab.appendChild(cb); lab.appendChild(document.createTextNode(k === '푸시' ? '푸시(ntfy)' : k));
+    chWrap.appendChild(lab);
+  });
+  chField.appendChild(chWrap);
+  form.appendChild(chField);
+
+  const evField = admNotifyNewEl('div', 'adm-nfy-field');
+  evField.appendChild(admNotifyNewEl('label', '', '수신항목'));
+  const evWrap = admNotifyNewEl('div', 'adm-nfy-checks');
+  const opts = ['전체'].concat(admNotify.events || ['제작대행의뢰', '단체강의요청', '상태변경']);
+  const evs = String(e.events || '전체') === '전체' ? ['전체'] : String(e.events).split(',');
+  opts.forEach(o => {
+    const lab = admNotifyNewEl('label', 'adm-nfy-check');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.dataset.nf = 'ev'; cb.value = o;
+    cb.checked = evs.indexOf(o) >= 0;
+    lab.classList.toggle('is-on', cb.checked);
+    lab.appendChild(cb); lab.appendChild(document.createTextNode(o));
+    evWrap.appendChild(lab);
+  });
+  evField.appendChild(evWrap);
+  form.appendChild(evField);
+
+  const sw = admNotifyNewEl('label', 'adm-nfy-switch');
+  const acb = document.createElement('input');
+  acb.type = 'checkbox'; acb.dataset.nf = 'active'; acb.checked = (e.active === 'Y');
+  sw.appendChild(acb); sw.appendChild(document.createTextNode(' 알림 받기 (활성)'));
+  form.appendChild(sw);
+
+  form.appendChild(mkField('비고 (선택)', 'nfNote', mkInput('nfNote', 'note', 'text', e.note, '예: 운영팀')));
+
+  const actRow = admNotifyNewEl('div', 'adm-nfy-form-actions');
+  const saveB = admNotifyNewEl('button', 'adm-nfy-btn primary', admNotifyEditNo > 0 ? '수정 저장' : '추가 저장');
+  saveB.type = 'button'; saveB.dataset.nact = 'save';
+  const cancelB = admNotifyNewEl('button', 'adm-nfy-btn', '취소');
+  cancelB.type = 'button'; cancelB.dataset.nact = 'cancel';
+  actRow.appendChild(saveB); actRow.appendChild(cancelB);
+  form.appendChild(actRow);
+  return form;
+}
+function buildAdmNotifyTestBox(){
+  const box = admNotifyNewEl('div', 'adm-nfy-test'); box.id = 'admNotifyTestResult';
+  const t = admNotifyTest;
+  if(!t) return box;
+  if(t.ok !== true){
+    box.appendChild(admNotifyNewEl('p', 'adm-nfy-msg fail', t.message || '테스트 알림을 보내지 못했습니다.'));
+    return box;
+  }
+  const d = t.delivered || {};
+  const h = admNotifyNewEl('div', 'adm-nfy-trow');
+  h.appendChild(admNotifyNewEl('b', '', '테스트 알림 결과'));
+  h.appendChild(admNotifyNewEl('span', '', (t.tested || 0) + '명 · 이메일 ' + (d.email || 0) + ' · 푸시 ' + (d.push || 0) + ' · 카카오톡 ' + (d.kakao || 0)));
+  box.appendChild(h);
+  (t.results || []).forEach(r => {
+    const row = admNotifyNewEl('div', 'adm-nfy-trow');
+    row.appendChild(admNotifyNewEl('b', '', r.name || ('#' + r.no)));
+    const bits = [];
+    bits.push(r.email && r.email.sent ? '이메일 ✓' : (r.email && r.email.skipped ? '이메일 –' : '이메일 ✗'));
+    bits.push(r.push && r.push.sent ? '푸시 ✓' : (r.push && r.push.skipped ? '푸시 –' : ((r.push && r.push.error === 'ntfy 토픽 미설정') ? '푸시(토픽 없음)' : '푸시 ✗')));
+    if(r.kakao) bits.push(r.kakao.sent ? '카카오톡 ✓' : '카카오톡(연동 대기)');
+    row.appendChild(admNotifyNewEl('span', '', bits.join(' · ')));
+    box.appendChild(row);
+  });
+  return box;
+}
+function renderAdmNotify(){
+  admListEl.textContent = '';
+  if(!admNotify){
+    admListEl.appendChild(admNotifyNewEl('div', 'adm-empty', '알림 관리자 정보를 불러오는 중…'));
+    admNotifyLoad();
+    return;
+  }
+  if(admNotify.ok !== true){
+    const msg = (admNotify.error === 'UNKNOWN_TYPE')
+      ? '알림·관리자 기능은 Apps Script에 Code_archive_v2.txt 를 새 버전으로 배포한 뒤부터 쓸 수 있습니다. (아직 배포 전이면 지금은 보이지 않습니다)'
+      : (admNotify.message || '알림 관리자 정보를 불러오지 못했습니다.');
+    admListEl.appendChild(admNotifyNewEl('div', 'adm-empty', msg));
+    return;
+  }
+  const admins = admNotify.admins || [];
+  const count = admins.length, max = admNotify.maxAdmins || 10;
+  const activeCount = admNotify.activeCount != null ? admNotify.activeCount : admins.filter(a => a.active === 'Y').length;
+  const wrap = admNotifyNewEl('div', 'adm-nfy');
+
+  // 상단 요약
+  const top = admNotifyNewEl('div', 'adm-nfy-card');
+  const head = admNotifyNewEl('div', 'adm-nfy-head');
+  const headL = admNotifyNewEl('div', '');
+  headL.appendChild(admNotifyNewEl('p', 'adm-nfy-kicker', '알림 관리자'));
+  const cnt = admNotifyNewEl('p', 'adm-nfy-count');
+  const cntB = document.createElement('b'); cntB.id = 'admNotifyCount'; cntB.textContent = String(count);
+  cnt.appendChild(cntB);
+  cnt.appendChild(document.createTextNode('/' + max + '명'));
+  cnt.appendChild(admNotifyNewEl('span', '', '활성 ' + activeCount + '명'));
+  headL.appendChild(cnt);
+  head.appendChild(headL);
+  const addTop = admNotifyNewEl('button', 'adm-nfy-btn primary', '+ 관리자 추가');
+  addTop.type = 'button'; addTop.dataset.nact = 'new';
+  addTop.disabled = (count >= max || admNotifyFormOpen);
+  head.appendChild(addTop);
+  top.appendChild(head);
+  top.appendChild(admNotifyNewEl('p', 'adm-nfy-channels', admNotify.channelsText || '이메일 즉시 + 무료 푸시(ntfy) + 카카오톡 알림(연동 대기)'));
+  top.appendChild(admNotifyNewEl('p', 'adm-nfy-kakao', '카카오톡 알림 상태: ' + (admNotify.kakaoStatus || 'API 미설정(이메일·푸시로 발송됨)')));
+  wrap.appendChild(top);
+
+  if(count >= max) wrap.appendChild(admNotifyNewEl('p', 'adm-nfy-msg', '관리자는 최대 ' + max + '명까지 등록할 수 있습니다. 새로 추가하려면 기존 관리자를 삭제해 주세요.'));
+  if(admNotifyMsg){
+    const m = admNotifyNewEl('p', 'adm-nfy-msg' + (admNotifyMsg.fail ? ' fail' : ''), admNotifyMsg.text);
+    m.id = 'admNotifyMsg'; m.setAttribute('role', 'status');
+    wrap.appendChild(m);
+  }
+
+  // 관리자 카드
+  admins.forEach(a => {
+    const isPrimary = (a.no === 1) || String(a.role || '').indexOf('대표') >= 0;
+    const on = a.active === 'Y';
+    const card = admNotifyNewEl('article', 'adm-nfy-item' + (isPrimary ? ' primary' : '') + (on ? '' : ' off'));
+    card.dataset.no = String(a.no);
+    const topRow = admNotifyNewEl('div', 'adm-nfy-item-top');
+    const left = admNotifyNewEl('div', '');
+    left.appendChild(admNotifyNewEl('span', 'adm-nfy-tag' + (isPrimary ? ' gold' : ''), a.role || '관리자'));
+    left.appendChild(admNotifyNewEl('h3', 'adm-nfy-name', a.name || '(이름 없음)'));
+    left.appendChild(admNotifyNewEl('p', 'adm-nfy-sub', (a.phone || '') + (a.email ? ' · ' + a.email : '')));
+    topRow.appendChild(left);
+    topRow.appendChild(admNotifyNewEl('span', 'adm-nfy-pill ' + (on ? 'on' : 'off'), on ? '알림 켜짐' : '알림 꺼짐'));
+    card.appendChild(topRow);
+
+    const dl = admNotifyNewEl('dl', 'adm-nfy-meta');
+    const addRow = (k, v) => { dl.appendChild(admNotifyNewEl('dt', '', k)); dl.appendChild(admNotifyNewEl('dd', '', v)); };
+    addRow('알림채널', a.channels || '이메일+푸시');
+    addRow('ntfy 토픽', a.ntfyTopic || '미설정');
+    addRow('수신항목', a.events || '전체');
+    if(a.note) addRow('비고', a.note);
+    card.appendChild(dl);
+
+    const acts = admNotifyNewEl('div', 'adm-nfy-actions');
+    const mkBtn = (label, act, cls) => {
+      const b = admNotifyNewEl('button', 'adm-nfy-btn' + (cls ? ' ' + cls : ''), label);
+      b.type = 'button'; b.dataset.nact = act; b.dataset.no = String(a.no);
+      return b;
+    };
+    acts.appendChild(mkBtn(on ? '알림 끄기' : '알림 켜기', 'toggle'));
+    acts.appendChild(mkBtn('수정', 'edit'));
+    if(!isPrimary) acts.appendChild(mkBtn('삭제', 'del'));
+    card.appendChild(acts);
+
+    if(admNotifyDelNo === a.no && !isPrimary){
+      const cf = admNotifyNewEl('div', 'adm-nfy-confirm');
+      cf.appendChild(admNotifyNewEl('span', '', '「' + (a.name || '') + '」 관리자를 삭제할까요?'));
+      cf.appendChild(mkBtn('삭제 확인', 'delok', 'primary'));
+      cf.appendChild(mkBtn('취소', 'delcancel'));
+      card.appendChild(cf);
+    }
+    wrap.appendChild(card);
+  });
+
+  if(admNotifyFormOpen){
+    wrap.appendChild(buildAdmNotifyForm());
+  } else {
+    const addB = admNotifyNewEl('button', 'adm-nfy-btn block', '+ 관리자 추가 (최대 ' + max + '명)');
+    addB.type = 'button'; addB.dataset.nact = 'new';
+    addB.disabled = (count >= max);
+    wrap.appendChild(addB);
+  }
+
+  // 테스트 알림
+  const tcard = admNotifyNewEl('div', 'adm-nfy-card');
+  const tbtn = admNotifyNewEl('button', 'adm-nfy-btn primary block', '테스트 알림 보내기');
+  tbtn.type = 'button'; tbtn.dataset.nact = 'test'; tbtn.disabled = admNotifyBusy;
+  tcard.appendChild(tbtn);
+  tcard.appendChild(admNotifyNewEl('p', 'adm-nfy-hint', '활성 상태인 관리자에게 지금 바로 이메일·푸시(·카카오톡) 테스트 알림을 보내고 결과를 알려 줍니다.'));
+  if(admNotifyTest) tcard.appendChild(buildAdmNotifyTestBox());
+  wrap.appendChild(tcard);
+
+  // 안내 박스
+  const g = admNotifyNewEl('div', 'adm-nfy-guide');
+  g.innerHTML = '<h3>즉시 폰 알림 이렇게 옵니다</h3><ul>' +
+    '<li><b>이메일 즉시</b> — 등록한 이메일로 새 제작대행의뢰·단체강의요청·상태변경을 바로 보냅니다.</li>' +
+    '<li><b>무료 푸시(ntfy)</b> — 휴대폰에 ntfy 앱을 설치하고 <code>ntfy토픽</code>과 같은 이름을 구독하면 무료로 휴대폰 알림이 옵니다.</li>' +
+    '<li><b>카카오톡 알림(연동 대기)</b> — 대표 본인은 무료 「카카오톡 나에게 보내기」 연동 시 카카오톡으로도 받고, 최대 10명 대상 「카카오 알림톡」은 대행사 API 연동 후 활성됩니다.</li>' +
+    '</ul><p class="adm-nfy-guide-note">현재 카카오톡 상태: ' + admEsc(admNotify.kakaoStatus || 'API 미설정(이메일·푸시로 발송됨)') + '</p>';
+  wrap.appendChild(g);
+
+  admListEl.appendChild(wrap);
+}
+function admNotifySave(){
+  if(admNotifyBusy) return;
+  const f = document.getElementById('admNotifyForm'); if(!f) return;
+  const val = k => { const el = f.querySelector('[data-nf="' + k + '"]'); return el ? String(el.value || '').trim() : ''; };
+  const name = val('name'), phone = val('phone'), email = val('email'), topic = val('topic'), note = val('note');
+  if(!name){ admDashMessage('관리자 이름을 입력해 주세요.', true); const n = f.querySelector('[data-nf="name"]'); if(n) n.focus(); return; }
+  if(phone.replace(/\D/g, '').length < 9){ admDashMessage('휴대폰번호를 입력해 주세요.', true); return; }
+  const chs = Array.from(f.querySelectorAll('input[data-nf="ch"]:checked')).map(x => x.value);
+  const evs = Array.from(f.querySelectorAll('input[data-nf="ev"]:checked')).map(x => x.value);
+  const activeEl = f.querySelector('[data-nf="active"]');
+  const active = (activeEl && activeEl.checked) ? 'Y' : 'N';
+  const payload = { type:'admin_notify_save', pin: admPin, name, phone, email, ntfyTopic: topic,
+    channels: chs.length ? chs : ['이메일'], events: evs.length ? evs : ['전체'], active, note };
+  if(admNotifyEditNo > 0) payload.no = admNotifyEditNo;
+  admNotifyDraft = { name, phone, email, ntfyTopic: topic,
+    channels: (chs.indexOf('이메일') >= 0 && chs.indexOf('푸시') >= 0) ? '이메일+푸시' : (chs.indexOf('푸시') >= 0 ? '푸시' : '이메일'),
+    events: evs.indexOf('전체') >= 0 ? '전체' : (evs.length ? evs.join(',') : '전체'), active, note };
+  admNotifyBusy = true;
+  postSheet(payload).then(res => {
+    admNotifyBusy = false;
+    if(!admPin) return;
+    if(res && res.ok){
+      admNotify = Object.assign({}, admNotify || {}, res, { ok: true });
+      admNotifyFormOpen = false; admNotifyEditNo = 0; admNotifyDraft = null;
+      admNotifyMsg = { text: (res.created ? '관리자를 추가했어요.' : '관리자 정보를 저장했어요.') + (res.warning ? ' ' + res.warning : ''), fail: !!res.warning };
+      admDashMessage('');
+      renderAdmin();
+      return;
+    }
+    if(admNotifyIsAuthErr(res)){ handleAdminError(res); return; }
+    admNotifyMsg = { text: (res && res.message) || '저장하지 못했습니다.', fail: true };
+    admDashMessage('');
+    renderAdmin();
+  }).catch(() => {
+    admNotifyBusy = false;
+    admNotifyMsg = { text: '서버에 연결하지 못했습니다.', fail: true };
+    renderAdmin();
+  });
+}
+function admNotifyToggle(no){
+  if(admNotifyBusy) return;
+  const a = ((admNotify && admNotify.admins) || []).find(x => x.no === no);
+  if(!a) return;
+  const payload = { type:'admin_notify_save', pin: admPin, no: a.no, name: a.name, phone: a.phone, email: a.email,
+    ntfyTopic: a.ntfyTopic, channels: a.channels, events: a.events, active: a.active === 'Y' ? 'N' : 'Y', note: a.note };
+  admNotifyBusy = true;
+  postSheet(payload).then(res => {
+    admNotifyBusy = false;
+    if(!admPin) return;
+    if(res && res.ok){
+      admNotify = Object.assign({}, admNotify || {}, res, { ok: true });
+      const nowOn = res.admin && res.admin.active === 'Y';
+      admNotifyMsg = { text: res.warning ? res.warning : ((a.name || '관리자') + ' 님 알림을 ' + (nowOn ? '켰어요.' : '껐어요.')), fail: !!res.warning };
+      admDashMessage('');
+      renderAdmin();
+      return;
+    }
+    if(admNotifyIsAuthErr(res)){ handleAdminError(res); return; }
+    admNotifyMsg = { text: (res && res.message) || '저장하지 못했습니다.', fail: true };
+    renderAdmin();
+  }).catch(() => { admNotifyBusy = false; admNotifyMsg = { text:'서버에 연결하지 못했습니다.', fail: true }; renderAdmin(); });
+}
+function admNotifyDelete(no){
+  if(admNotifyBusy) return;
+  admNotifyBusy = true;
+  postSheet({ type:'admin_notify_delete', pin: admPin, no }).then(res => {
+    admNotifyBusy = false;
+    if(!admPin) return;
+    admNotifyDelNo = 0;
+    if(res && res.ok){
+      admNotify = Object.assign({}, admNotify || {}, res, { ok: true });
+      admNotifyMsg = { text: '관리자(순번 ' + res.deletedNo + ')를 삭제했어요.', fail: false };
+      admDashMessage('');
+      renderAdmin();
+      return;
+    }
+    if(admNotifyIsAuthErr(res)){ handleAdminError(res); return; }
+    admNotifyMsg = { text: (res && res.message) || '삭제하지 못했습니다.', fail: true };
+    renderAdmin();
+  }).catch(() => { admNotifyBusy = false; admNotifyMsg = { text:'서버에 연결하지 못했습니다.', fail: true }; renderAdmin(); });
+}
+function admNotifySendTest(){
+  if(admNotifyBusy) return;
+  admNotifyBusy = true;
+  admNotifyTest = null;
+  postSheet({ type:'admin_notify_test', pin: admPin }).then(res => {
+    admNotifyBusy = false;
+    if(!admPin) return;
+    if(res && res.ok){
+      admNotifyTest = res;
+      if(res.kakaoStatus && admNotify) admNotify.kakaoStatus = res.kakaoStatus;
+      admDashMessage('');
+      renderAdmin();
+      return;
+    }
+    if(admNotifyIsAuthErr(res)){ handleAdminError(res); return; }
+    admNotifyTest = res || { ok: false };
+    renderAdmin();
+  }).catch(() => { admNotifyBusy = false; admNotifyTest = { ok:false, message:'서버에 연결하지 못했습니다.' }; renderAdmin(); });
+}
+function handleAdmNotifyAction(btn){
+  const act = btn.dataset.nact;
+  const no = Number(btn.dataset.no || 0);
+  if(act === 'new'){
+    const max = (admNotify && admNotify.maxAdmins) || 10;
+    if(admNotify && (admNotify.admins || []).length >= max){ admDashMessage('관리자는 최대 ' + max + '명까지 등록할 수 있습니다.', true); return; }
+    admNotifyEditNo = 0; admNotifyFormOpen = true; admNotifyMsg = null; admNotifyDelNo = 0; admNotifyDraft = null;
+    admDashMessage('');
+    renderAdmin(); admNotifyFocusForm(); return;
+  }
+  if(act === 'edit'){ admNotifyEditNo = no; admNotifyFormOpen = true; admNotifyMsg = null; admNotifyDelNo = 0; admNotifyDraft = null; admDashMessage(''); renderAdmin(); admNotifyFocusForm(); return; }
+  if(act === 'cancel'){ admNotifyFormOpen = false; admNotifyEditNo = 0; admNotifyMsg = null; admNotifyDraft = null; renderAdmin(); return; }
+  if(act === 'topicgen'){
+    const el = document.getElementById('nfTopic');
+    if(el){
+      const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+      let r = '';
+      for(let i = 0; i < 6; i++) r += chars.charAt(Math.floor(Math.random() * chars.length));
+      el.value = 'mabeul-archive-' + r;
+      try { el.focus(); } catch(e){}
+    }
+    return;
+  }
+  if(act === 'del'){ admNotifyDelNo = no; admNotifyMsg = null; renderAdmin(); return; }
+  if(act === 'delcancel'){ admNotifyDelNo = 0; renderAdmin(); return; }
+  if(act === 'delok'){ admNotifyDelete(no); return; }
+  if(act === 'toggle'){ admNotifyToggle(no); return; }
+  if(act === 'save'){ admNotifySave(); return; }
+  if(act === 'test'){ admNotifySendTest(); return; }
+}
+admListEl.addEventListener('click', e => {
+  const b = e.target.closest('[data-nact]');
+  if(!b) return;
+  handleAdmNotifyAction(b);
+});
+admListEl.addEventListener('change', e => {
+  const lab = e.target.closest('.adm-nfy-check');
+  if(lab) lab.classList.toggle('is-on', e.target.checked);
+});
 
 function updateAdminStats(){
   const s = (admData && admData.summary) || {};
@@ -2439,6 +2939,8 @@ function updateAdminStats(){
   const lec = (admData && admData.lecture) || [];
   document.getElementById('admTabInqCnt').textContent = '(' + inq.length + ')';
   document.getElementById('admTabLecCnt').textContent = '(' + lec.length + ')';
+  const ntc = document.getElementById('admTabNotifyCnt');
+  if(ntc) ntc.textContent = (admNotify && admNotify.ok && admNotify.admins) ? (admNotify.admins.length + '/' + (admNotify.maxAdmins || 10)) : '';
   document.getElementById('admStatPendingCard').classList.toggle('alert', Number(s.pending) > 0);
 }
 function renderAdmin(){
@@ -2550,6 +3052,7 @@ function buildAdminCard(item, kind){
   return card;
 }
 function renderAdminList(){
+  if(admTab === 'notify'){ renderAdmNotify(); return; }
   const list = admData ? (admTab === 'inquiry' ? admData.inquiry : admData.lecture) : [];
   admListEl.textContent = '';
   if(!list.length){

@@ -1,10 +1,10 @@
-/* 이범석 아카이브 — 서비스 워커 v2 (2027-01-01)
+/* 이범석 아카이브 — 서비스 워커 v3 (2027-01-01, 알림·관리자 탭 추가)
    · HTML 문서(index.html)·pwa.js·manifest·sw.js 자체는 network-first — 항상 서버의 최신본을 먼저 받고,
      오프라인일 때만 캐시로 폴백합니다. (v1에서 캐시된 옛 index.html이 계속 보이던 문제 해결)
    · 아이콘·이미지·음성 등 정적 자산은 cache-first — 한 번 받으면 빠르게 재사용합니다.
    · 외부 링크(블로그·수노·부크크 등)는 캐시하지 않고 그대로 네트워크로 보냅니다.
-   · 앱을 고쳐 다시 올릴 때는 CACHE 이름의 v2를 v3, v4…로 올려 주세요. */
-const CACHE = 'leebeomseok-archive-v2';
+   · 앱을 고쳐 다시 올릴 때는 CACHE 이름의 v3를 v4, v5…로 올려 주세요. */
+const CACHE = 'leebeomseok-archive-v3';
 const CORE = [
   './',
   './index.html',
