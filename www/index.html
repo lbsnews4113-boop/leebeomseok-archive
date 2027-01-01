@@ -664,6 +664,122 @@ select.ctl option{background:#111b2e;color:var(--cream)}
   border-color:var(--gold);color:var(--gold-hi);
   box-shadow:inset 0 0 0 1px rgba(201,162,94,.22);
 }
+
+/* ── 관리자 모드 (🔒 PIN 잠금 · 대시보드) ── */
+.admin-entry{display:flex;justify-content:center;margin-top:12px}
+.admin-entry-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;
+  border:1px solid var(--line-soft);background:rgba(244,236,220,.035);cursor:pointer;
+  font-size:12.5px;font-weight:600;letter-spacing:.05em;color:var(--cream-2);
+  transition:background .2s,border-color .2s,color .2s;
+}
+.admin-entry-btn:active{background:rgba(201,162,94,.14);border-color:var(--line);color:var(--gold-hi)}
+
+.adm-lock{display:flex;flex-direction:column;align-items:center;padding:26px 4px 8px;text-align:center}
+.adm-lock-ico{
+  width:64px;height:64px;display:grid;place-items:center;border-radius:20px;font-size:28px;line-height:1;
+  border:1px solid var(--line);background:linear-gradient(180deg, rgba(201,162,94,.18), rgba(244,236,220,.04));
+  box-shadow:0 12px 28px rgba(0,0,0,.28), inset 0 1px 0 rgba(244,236,220,.08);
+}
+.adm-lock h3{margin:16px 0 6px;font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:.04em;color:var(--cream)}
+.adm-lock-desc{margin:0 0 16px;font-size:14px;line-height:1.62;color:var(--cream-2);word-break:keep-all}
+.adm-lock form{width:100%;display:flex;flex-direction:column;gap:10px;text-align:left}
+.adm-lock .adm-pin{text-align:center;font-size:20px;letter-spacing:.3em;font-weight:700}
+.adm-lock .adm-pin:disabled,.adm-lock .inq-submit:disabled{opacity:.5;cursor:default}
+.adm-note{margin:12px 2px 0;font-size:11.8px;line-height:1.55;color:var(--cream-3);word-break:keep-all}
+.adm-off{
+  width:100%;margin:0 0 14px;padding:12px 14px;border-radius:14px;text-align:left;
+  border:1px solid rgba(224,163,107,.38);background:rgba(224,163,107,.09);
+  font-size:13px;line-height:1.6;color:var(--cream-2);word-break:keep-all;
+}
+.adm-off b{color:var(--gold-hi);font-weight:700}
+
+.adm-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:2px}
+.adm-stat{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:72px;padding:8px 4px;border-radius:16px;border:1px solid var(--line-soft);
+  background:linear-gradient(180deg, rgba(244,236,220,.075), rgba(244,236,220,.025));
+}
+.adm-stat small{font-size:11px;letter-spacing:.02em;color:var(--cream-3);white-space:nowrap}
+.adm-stat strong{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.1;color:var(--gold-hi)}
+.adm-stat.alert strong{color:#f0b58a}
+
+.adm-tools{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.adm-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.adm-tab{
+  min-height:46px;padding:0 6px;border-radius:13px;cursor:pointer;white-space:nowrap;
+  border:1px solid var(--line-soft);background:rgba(244,236,220,.04);
+  color:var(--cream-2);font-size:14px;font-weight:700;letter-spacing:.01em;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.adm-tab span{font-size:12px;font-weight:600;color:var(--cream-3);margin-left:2px}
+.adm-tab[aria-selected="true"]{
+  background:linear-gradient(180deg, rgba(231,196,137,.26), rgba(201,162,94,.13));
+  border-color:var(--gold);color:var(--gold-hi);box-shadow:inset 0 0 0 1px rgba(201,162,94,.22);
+}
+.adm-tab[aria-selected="true"] span{color:var(--gold-hi)}
+.adm-toolrow{display:flex;gap:8px}
+.adm-tool{
+  flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;
+  border-radius:13px;border:1px solid var(--line-soft);background:rgba(244,236,220,.035);cursor:pointer;
+  font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--gold-hi);white-space:nowrap;
+  transition:background .2s,border-color .2s,transform .1s;
+}
+.adm-tool:active{transform:scale(.97);background:rgba(201,162,94,.14)}
+.adm-dash-msg{margin:10px 2px 0;font-size:13px;line-height:1.5;color:var(--gold-hi);text-align:center;word-break:keep-all}
+.adm-dash-msg:empty{display:none}
+.adm-dash-msg.fail{color:#f0a594}
+
+.adm-list{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.adm-empty{padding:26px 12px;text-align:center;font-size:14px;line-height:1.6;color:var(--cream-3);border:1px dashed var(--line-soft);border-radius:18px}
+.adm-card{
+  border-radius:18px;border:1px solid var(--line-soft);overflow:hidden;
+  background:linear-gradient(160deg, rgba(244,236,220,.075), rgba(244,236,220,.025));
+  box-shadow:0 12px 26px rgba(0,0,0,.24), inset 0 1px 0 rgba(244,236,220,.06);
+}
+.adm-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--line-soft);background:linear-gradient(180deg, rgba(201,162,94,.12), rgba(201,162,94,0))}
+.adm-badge{min-width:0;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--gold-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-id{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--cream-3);letter-spacing:.01em}
+.adm-card-body{padding:12px 14px 14px}
+.adm-card-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 8px}
+.adm-name{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.02em;color:var(--cream);word-break:break-word}
+.adm-who{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line-soft);color:var(--cream-2)}
+.adm-ts{margin-left:auto;font-size:11.5px;color:var(--cream-3);white-space:nowrap}
+.adm-meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;margin:8px 0 0}
+.adm-meta dt,.adm-meta dd{margin:0;padding:6px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px;line-height:1.5}
+.adm-meta dt{color:var(--cream-3);font-size:12.5px;padding-right:12px;white-space:nowrap}
+.adm-meta dd{color:var(--cream);text-align:right;word-break:break-word;white-space:pre-wrap}
+.adm-meta dd.none{color:rgba(244,236,220,.32)}
+.adm-meta dd a{color:var(--gold-hi);text-decoration:underline;text-underline-offset:2px}
+.adm-edit{display:flex;flex-direction:column;gap:9px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft)}
+.adm-edit label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--cream-2);letter-spacing:.01em}
+.adm-edit select.ctl{min-height:44px;padding-top:8px;padding-bottom:8px;font-size:14.5px}
+.adm-edit textarea.ctl{min-height:62px;padding:10px 12px;font-size:14.5px;resize:vertical}
+.adm-save-row{display:flex;align-items:center;gap:10px}
+.adm-save{
+  min-height:46px;padding:0 22px;border-radius:13px;border:none;cursor:pointer;
+  font-weight:800;font-size:14.5px;letter-spacing:.01em;color:#1a130a;
+  background:linear-gradient(180deg, var(--gold-hi), var(--gold) 62%, #b08845);
+  box-shadow:0 8px 18px rgba(201,162,94,.24), inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .1s;
+}
+.adm-save:active{transform:scale(.98)}
+.adm-save[disabled]{opacity:.55;cursor:default}
+.adm-save-msg{font-size:12.5px;line-height:1.4;color:var(--gold-hi)}
+.adm-save-msg.fail{color:#f0a594}
+
+/* 결과 화면의 자동 접수 상태 */
+.send-box{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding:10px 14px;border-radius:14px;border:1px solid var(--line-soft);background:rgba(244,236,220,.04)}
+.send-box.ok{border-color:rgba(201,162,94,.55);background:rgba(201,162,94,.12)}
+.send-box.fail{border-color:rgba(229,143,122,.5);background:rgba(229,143,122,.08)}
+.send-box p{flex:1 1 180px;margin:0;font-size:13px;line-height:1.5;color:var(--cream-2);min-width:0;word-break:keep-all}
+.send-box.ok p{color:var(--gold-hi)}
+.send-box.fail p{color:#f0a594}
+.send-retry{
+  flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:12px;cursor:pointer;
+  border:1px solid var(--line);background:rgba(244,236,220,.05);color:var(--gold-hi);font-size:13.5px;font-weight:700;
+}
+
 </style>
 </head>
 <body>
@@ -793,6 +909,10 @@ select.ctl option{background:#111b2e;color:var(--cream)}
           </span>
           <span class="lec-go" aria-hidden="true">›</span>
         </button>
+      </div>
+
+      <div class="admin-entry">
+        <button class="admin-entry-btn" id="adminOpen" type="button" aria-label="관리자 모드 열기">🔒 관리자</button>
       </div>
 
       <p class="home-foot">기자 · 작가 이범석</p>
@@ -947,11 +1067,16 @@ select.ctl option{background:#111b2e;color:var(--cream)}
 
           <button class="inq-submit" type="submit">의뢰서 정리하기</button>
         </form>
-        <p class="inq-note">입력하신 내용은 이 화면 밖으로 저장·전송되지 않습니다. 의뢰서를 정리해 문자·이메일로 보내거나 복사해 보내 주세요.</p>
+        <p class="inq-note" id="inqNote">입력하신 내용은 이 화면 밖으로 저장·전송되지 않습니다. 의뢰서를 정리해 문자·이메일로 보내거나 복사해 보내 주세요.</p>
       </div>
 
       <div class="inq-result" id="inqResult" hidden>
         <p class="lede">의뢰서가 완성되었습니다. <b>의뢰서 복사하기</b>로 복사해 카카오톡 등에 붙여넣거나, 아래 <b>문자 보내기</b>·<b>이메일 보내기</b>로 바로 보내 주세요.</p>
+
+        <div class="send-box" id="inqSendBox" hidden>
+          <p id="inqSend" role="status" aria-live="polite"></p>
+          <button class="send-retry" id="inqRetry" type="button" hidden>다시 접수</button>
+        </div>
 
         <article class="doc" id="inqDoc" aria-label="완성된 의뢰서">
           <div class="doc-head">
@@ -1044,11 +1169,16 @@ select.ctl option{background:#111b2e;color:var(--cream)}
 
           <button class="inq-submit" type="submit">강의요청서 정리하기</button>
         </form>
-        <p class="inq-note">입력하신 내용은 이 화면 밖으로 저장·전송되지 않습니다. 요청서를 정리해 문자·이메일로 보내거나 복사해 보내 주세요.</p>
+        <p class="inq-note" id="lecNote">입력하신 내용은 이 화면 밖으로 저장·전송되지 않습니다. 요청서를 정리해 문자·이메일로 보내거나 복사해 보내 주세요.</p>
       </div>
 
       <div class="inq-result" id="lecResult" hidden>
         <p class="lede">강의요청서가 완성되었습니다. <b>요청서 복사하기</b>로 복사해 카카오톡 등에 붙여넣거나, 아래 <b>문자 보내기</b>·<b>이메일 보내기</b>로 바로 보내 주세요.</p>
+
+        <div class="send-box" id="lecSendBox" hidden>
+          <p id="lecSend" role="status" aria-live="polite"></p>
+          <button class="send-retry" id="lecRetry" type="button" hidden>다시 접수</button>
+        </div>
 
         <article class="doc" id="lecDoc" aria-label="완성된 강의요청서">
           <div class="doc-head">
@@ -1078,6 +1208,61 @@ select.ctl option{background:#111b2e;color:var(--cream)}
             <div class="doc-plain-text" id="lecPlain" tabindex="0"></div>
           </details>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ ADMIN (🔒 관리자 모드) ══════════════ -->
+  <section class="screen" id="scr-admin" aria-label="관리자 모드" hidden>
+    <header class="subbar">
+      <button class="nav-btn" type="button" data-back aria-label="뒤로 가기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <h2 id="admBarTitle">관리자 모드</h2>
+      <button class="nav-btn" type="button" data-home aria-label="홈으로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.3 9.8V20h11.4V9.8"/></svg>
+      </button>
+    </header>
+
+    <div class="wrap">
+      <div class="adm-lock" id="admLock">
+        <div class="adm-lock-ico" aria-hidden="true">🔒</div>
+        <h3>관리자 모드</h3>
+        <p class="adm-lock-desc">접수된 제작 · 대행 의뢰와 단체강의 요청을 확인하고 진행상태를 바꾸려면 관리자 비밀번호(PIN)를 입력해 주세요.</p>
+        <p class="adm-off" id="admServerOff" hidden><b>아직 접수 서버가 연결되지 않았습니다.</b> Google Apps Script 웹앱을 배포해 받은 주소를 앱에 넣으면 자동 접수와 관리자 모드가 켜집니다.</p>
+        <form id="admLockForm" novalidate>
+          <div class="field" id="fldAdmPin">
+            <label for="admPin">관리자 PIN</label>
+            <input class="ctl adm-pin" id="admPin" name="pin" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="비밀번호 입력" aria-describedby="admLockMsg">
+          </div>
+          <p class="field-err" id="admLockMsg" role="alert" hidden></p>
+          <button class="inq-submit" id="admUnlock" type="submit">잠금 해제</button>
+        </form>
+        <p class="adm-note">비밀번호는 서버(Google Apps Script)에서만 검증되며, 앱이나 휴대폰에 저장되지 않습니다.</p>
+      </div>
+
+      <div id="admDash" hidden>
+        <div class="adm-summary" aria-label="접수 요약">
+          <div class="adm-stat"><small>총 접수</small><strong id="admStatTotal">–</strong></div>
+          <div class="adm-stat"><small>제작대행</small><strong id="admStatInq">–</strong></div>
+          <div class="adm-stat"><small>단체강의</small><strong id="admStatLec">–</strong></div>
+          <div class="adm-stat" id="admStatPendingCard"><small>확인 대기</small><strong id="admStatPending">–</strong></div>
+        </div>
+
+        <div class="adm-tools">
+          <div class="adm-tabs" role="tablist" aria-label="명부 탭">
+            <button type="button" class="adm-tab" id="admTabInq" role="tab" aria-selected="true" data-adm-tab="inquiry">제작대행의뢰 <span id="admTabInqCnt"></span></button>
+            <button type="button" class="adm-tab" id="admTabLec" role="tab" aria-selected="false" data-adm-tab="lecture">단체강의요청 <span id="admTabLecCnt"></span></button>
+          </div>
+          <div class="adm-toolrow">
+            <button class="adm-tool" id="admRefresh" type="button">↻ 새로고침</button>
+            <a class="adm-tool" id="admSheetLink" href="https://docs.google.com/spreadsheets/d/1CkpOagilk6wngEKipIueR46a1LB6pYfgPU88p9AUU5Q/edit" target="_blank" rel="noopener">구글 시트 열기 ↗</a>
+            <button class="adm-tool" id="admLockBtn" type="button">잠그기</button>
+          </div>
+        </div>
+
+        <p class="adm-dash-msg" id="admDashMsg" role="status" aria-live="polite"></p>
+        <div class="adm-list" id="admList"></div>
       </div>
     </div>
   </section>
@@ -1309,7 +1494,7 @@ const BOOKS = [
 const naverUrl = b => 'https://search.naver.com/search.naver?query=' + encodeURIComponent(b.t + ' 이범석');
 
 /* ───────────── 화면 전환 ───────────── */
-const screens = {home:'scr-home', sns:'scr-sns', songs:'scr-songs', books:'scr-books', detail:'scr-detail', inquiry:'scr-inquiry', lecture:'scr-lecture'};
+const screens = {home:'scr-home', sns:'scr-sns', songs:'scr-songs', books:'scr-books', detail:'scr-detail', inquiry:'scr-inquiry', lecture:'scr-lecture', admin:'scr-admin'};
 let cur = 'home';
 const stack = [];
 function show(id, push=true){
@@ -1630,6 +1815,8 @@ const INQ_FIELDS = [
 
 function openInquiry(type){
   if(type && Array.from(inqType.options).some(o => o.value === type)) inqType.value = type;
+  inqSendId = ''; inqSendSig = '';
+  hideSendBox('inq');
   showFormView();
   show('inquiry');
   inqScr.scrollTop = 0;
@@ -1751,8 +1938,11 @@ function selectPlainText(){
 inqForm.addEventListener('submit', e => {
   e.preventDefault();
   if(!validateInquiry()) return;
-  renderInquiryDoc(readInquiry());
+  const d = readInquiry();
+  renderInquiryDoc(d);
+  hideSendBox('inq');
   showResultView();
+  if(sheetEnabled()) submitInquiryToSheet(d);
 });
 
 inqName.addEventListener('input', () => setFieldError('fldName', 'errName', ''));
@@ -1793,6 +1983,8 @@ inqCopy.addEventListener('click', handleInquiryCopy);
 document.getElementById('inqEdit').addEventListener('click', () => { showFormView(); });
 document.getElementById('inqNew').addEventListener('click', () => {
   inqForm.reset();
+  inqSendId = ''; inqSendSig = '';
+  hideSendBox('inq');
   setFieldError('fldName', 'errName', '');
   setFieldError('fldPhone', 'errPhone', '');
   syncBudgetChips();
@@ -1842,6 +2034,8 @@ function syncLecWhoBtns(){
 }
 function openLecture(kind){
   if(kind && LECTURE_KINDS.includes(kind)) lecKind.value = kind;
+  lecSendId = ''; lecSendSig = '';
+  hideSendBox('lec');
   syncLecKindChips();
   syncLecWhoBtns();
   showLecFormView();
@@ -1934,8 +2128,11 @@ function selectLecturePlainText(){
 lecForm.addEventListener('submit', e => {
   e.preventDefault();
   if(!validateLecture()) return;
-  renderLectureDoc(readLecture());
+  const d = readLecture();
+  renderLectureDoc(d);
+  hideSendBox('lec');
   showLecResultView();
+  if(sheetEnabled()) submitLectureToSheet(d);
 });
 lecName.addEventListener('input', () => setFieldError('fldLecName', 'errLecName', ''));
 lecPhone.addEventListener('input', () => setFieldError('fldLecPhone', 'errLecPhone', ''));
@@ -1972,6 +2169,8 @@ lecCopy.addEventListener('click', handleLectureCopy);
 lecEdit.addEventListener('click', () => { showLecFormView(); });
 lecNew.addEventListener('click', () => {
   lecForm.reset();
+  lecSendId = ''; lecSendSig = '';
+  hideSendBox('lec');
   lecWho = '단체';
   syncLecWhoBtns();
   syncLecKindChips();
@@ -1982,6 +2181,404 @@ lecNew.addEventListener('click', () => {
 document.querySelectorAll('[data-lecture]').forEach(el => el.addEventListener('click', () => openLecture(el.dataset.lecture)));
 syncLecKindChips();
 syncLecWhoBtns();
+
+/* ═════════════ 서버 연동 (Google Apps Script) · 🔒 관리자 모드 ═════════════ */
+/* Apps Script 웹앱을 배포한 뒤 받은 /exec 주소를 아래 따옴표 안에 넣으면
+   폼 자동 접수와 🔒 관리자 모드가 켜집니다. 비워 두면 지금처럼 복사·문자·메일 방식만 동작합니다.
+   ※ 관리자 PIN 은 여기에 적지 않습니다. PIN 확인은 서버(Apps Script)에서만 합니다. */
+var SHEET_ENDPOINT = '';
+var ADMIN_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1CkpOagilk6wngEKipIueR46a1LB6pYfgPU88p9AUU5Q/edit';
+var ADMIN_STATUSES = ['확인 대기', '상담중', '진행중', '완료', '보류'];
+
+function sheetEnabled(){
+  return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec(\?.*)?$/.test(String(SHEET_ENDPOINT || '').trim());
+}
+function postSheet(payload){
+  return fetch(String(SHEET_ENDPOINT).trim(), {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).then(r => r.text()).then(t => {
+    try { return JSON.parse(t); } catch(e){ return null; }
+  });
+}
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function newId(prefix){
+  const d = new Date();
+  const ts = String(d.getFullYear()).slice(2) + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes());
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let r = '';
+  for(let i = 0; i < 3; i++) r += chars.charAt(Math.floor(Math.random() * chars.length));
+  return prefix + '-' + ts + '-' + r;
+}
+
+/* ── 결과 화면: 시트 자동 접수 상태 ── */
+let inqSendId = '', inqSendSig = '';
+let lecSendId = '', lecSendSig = '';
+function setSendState(kind, state, msg){
+  const box = document.getElementById(kind + 'SendBox');
+  const txt = document.getElementById(kind + 'Send');
+  const retry = document.getElementById(kind + 'Retry');
+  if(!box || !txt) return;
+  box.hidden = false;
+  box.classList.remove('ok', 'fail');
+  if(state === 'ok') box.classList.add('ok');
+  if(state === 'fail') box.classList.add('fail');
+  txt.textContent = msg;
+  if(retry) retry.hidden = (state !== 'fail');
+}
+function hideSendBox(kind){
+  const box = document.getElementById(kind + 'SendBox');
+  if(box){ box.hidden = true; box.classList.remove('ok', 'fail'); }
+}
+function submitInquiryToSheet(d){
+  if(!sheetEnabled()) return Promise.resolve(null);
+  const sig = JSON.stringify([d.type, d.name, d.phone, d.purpose, d.address, d.budget]);
+  if(!inqSendId || sig !== inqSendSig){ inqSendSig = sig; inqSendId = newId('LA-I'); }
+  const id = inqSendId;
+  setSendState('inq', 'sending', '시트로 접수 중…');
+  const payload = { type: 'inquiry', id, ts: Date.now(), inquiryType: d.type, name: d.name, phone: d.phone,
+    purpose: d.purpose, address: d.address, budget: d.budget };
+  return postSheet(payload).then(res => {
+    if(res && res.ok){
+      setSendState('inq', 'ok', (res.duplicate ? '이미 접수된 의뢰입니다' : '시트에 접수되었습니다') + ' · 접수번호 ' + id);
+    } else {
+      setSendState('inq', 'fail', '자동 접수에 실패했습니다. 아래 복사·문자·메일로 보내 주세요.');
+    }
+    return res;
+  }).catch(() => {
+    setSendState('inq', 'fail', '자동 접수 서버에 연결하지 못했습니다. 아래 복사·문자·메일로 보내 주세요.');
+    return null;
+  });
+}
+function submitLectureToSheet(d){
+  if(!sheetEnabled()) return Promise.resolve(null);
+  const sig = JSON.stringify([d.kind, d.who, d.name, d.phone, d.place, d.memo]);
+  if(!lecSendId || sig !== lecSendSig){ lecSendSig = sig; lecSendId = newId('LA-L'); }
+  const id = lecSendId;
+  setSendState('lec', 'sending', '시트로 접수 중…');
+  const payload = { type: 'lecture', id, ts: Date.now(), kind: d.kind, who: d.who, name: d.name, phone: d.phone,
+    place: d.place, memo: d.memo };
+  return postSheet(payload).then(res => {
+    if(res && res.ok){
+      setSendState('lec', 'ok', (res.duplicate ? '이미 접수된 요청입니다' : '시트에 접수되었습니다') + ' · 접수번호 ' + id);
+    } else {
+      setSendState('lec', 'fail', '자동 접수에 실패했습니다. 아래 복사·문자·메일로 보내 주세요.');
+    }
+    return res;
+  }).catch(() => {
+    setSendState('lec', 'fail', '자동 접수 서버에 연결하지 못했습니다. 아래 복사·문자·메일로 보내 주세요.');
+    return null;
+  });
+}
+document.getElementById('inqRetry').addEventListener('click', () => submitInquiryToSheet(readInquiry()));
+document.getElementById('lecRetry').addEventListener('click', () => submitLectureToSheet(readLecture()));
+
+/* ── 🔒 관리자 모드 ── */
+let admPin = '';              // 메모리에만 보관한다 (localStorage·sessionStorage·파일에 저장하지 않음)
+let admTab = 'inquiry';
+let admData = null;           // { inquiry:[], lecture:[], summary:{} }
+let admLoading = false;
+
+const admLockView = document.getElementById('admLock');
+const admDashView = document.getElementById('admDash');
+const admLockForm = document.getElementById('admLockForm');
+const admPinInput = document.getElementById('admPin');
+const admLockMsg = document.getElementById('admLockMsg');
+const admServerOff = document.getElementById('admServerOff');
+const admUnlockBtn = document.getElementById('admUnlock');
+const admListEl = document.getElementById('admList');
+const admDashMsg = document.getElementById('admDashMsg');
+const admSheetLink = document.getElementById('admSheetLink');
+const admBarTitle = document.getElementById('admBarTitle');
+const admTabBtns = Array.from(document.querySelectorAll('[data-adm-tab]'));
+
+admSheetLink.setAttribute('href', ADMIN_SHEET_URL);
+if(sheetEnabled()){
+  document.getElementById('inqNote').textContent = '입력하신 내용은 의뢰명부 시트에 자동 접수되며, 아래에서 의뢰서를 복사·문자·메일로도 보낼 수 있습니다.';
+  document.getElementById('lecNote').textContent = '입력하신 내용은 의뢰명부 시트에 자동 접수되며, 아래에서 요청서를 복사·문자·메일로도 보낼 수 있습니다.';
+}
+
+function openAdmin(){
+  show('admin');
+  admPinInput.value = '';
+  admLockMessage('');
+  const on = sheetEnabled();
+  admServerOff.hidden = on;
+  admPinInput.disabled = !on;
+  admUnlockBtn.disabled = !on;
+  if(admPin && admData){ showAdminDash(); } else { showAdminLock(); }
+}
+function showAdminLock(){
+  admLockView.hidden = false;
+  admDashView.hidden = true;
+  admBarTitle.textContent = '관리자 모드';
+  if(sheetEnabled()){ try{ admPinInput.focus(); }catch(e){} }
+}
+function showAdminDash(){
+  admLockView.hidden = true;
+  admDashView.hidden = false;
+  admBarTitle.textContent = '관리자 대시보드';
+  admTab = 'inquiry';
+  admListEl.textContent = '';
+  admDashMessage('');
+  renderAdmin();
+}
+function admLockMessage(msg){
+  admLockMsg.textContent = msg || '';
+  admLockMsg.hidden = !msg;
+}
+function admDashMessage(msg, isFail){
+  admDashMsg.textContent = msg || '';
+  admDashMsg.classList.toggle('fail', !!isFail);
+}
+function adminError(msg){
+  if(!admDashView.hidden) admDashMessage(msg, true);
+  else admLockMessage(msg);
+}
+function handleAdminError(res){
+  const err = res && res.error;
+  if(err === 'INVALID_PIN' || err === 'TOO_MANY_ATTEMPTS' || err === 'ADMIN_PIN_NOT_SET'){
+    admPin = '';
+    admPinInput.value = '';
+    showAdminLock();
+    admLockMessage((res && res.message) || '관리자 확인에 실패했습니다.');
+    return true;
+  }
+  adminError((res && res.message) || '요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+  return false;
+}
+function adminFetchList(){
+  if(!sheetEnabled()) return Promise.resolve(null);
+  if(admLoading) return Promise.resolve(null);
+  admLoading = true;
+  if(!admDashView.hidden) admDashMessage('명부를 불러오는 중…');
+  return postSheet({ type: 'admin_list', pin: admPin }).then(res => {
+    admLoading = false;
+    if(res && res.ok){
+      admData = { inquiry: res.inquiry || [], lecture: res.lecture || [], summary: res.summary || {} };
+      if(!admDashView.hidden) admDashMessage('');
+      return res;
+    }
+    handleAdminError(res);
+    return null;
+  }).catch(() => {
+    admLoading = false;
+    adminError('서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.');
+    return null;
+  });
+}
+function adminSetBusy(busy){
+  admUnlockBtn.disabled = busy || !sheetEnabled();
+  admPinInput.disabled = busy || !sheetEnabled();
+  admUnlockBtn.textContent = busy ? '확인 중…' : '잠금 해제';
+}
+admLockForm.addEventListener('submit', e => {
+  e.preventDefault();
+  if(!sheetEnabled()){ admLockMessage('아직 접수 서버가 연결되지 않았습니다.'); return; }
+  const pin = admPinInput.value.trim();
+  if(!pin){ admLockMessage('관리자 PIN을 입력해 주세요.'); return; }
+  if(admLoading) return;
+  admPin = pin;
+  admLockMessage('');
+  adminSetBusy(true);
+  adminFetchList().then(res => {
+    adminSetBusy(false);
+    if(res && res.ok){
+      admPinInput.value = '';
+      showAdminDash();
+    } else {
+      admPin = '';
+      admPinInput.value = '';
+    }
+  });
+});
+document.getElementById('admRefresh').addEventListener('click', () => {
+  if(!sheetEnabled()){ admDashMessage('아직 접수 서버가 연결되지 않았습니다.', true); return; }
+  adminFetchList().then(res => { if(res) renderAdmin(); });
+});
+document.getElementById('admLockBtn').addEventListener('click', () => {
+  admPin = '';
+  admData = null;
+  admPinInput.value = '';
+  admLockMessage('');
+  showAdminLock();
+});
+admTabBtns.forEach(b => b.addEventListener('click', () => {
+  admTab = b.dataset.admTab;
+  renderAdmin();
+}));
+document.getElementById('adminOpen').addEventListener('click', openAdmin);
+
+function updateAdminStats(){
+  const s = (admData && admData.summary) || {};
+  const set = (id, v) => { const el = document.getElementById(id); if(el) el.textContent = (v != null) ? v : '–'; };
+  set('admStatTotal', s.total);
+  set('admStatInq', s.inquiry);
+  set('admStatLec', s.lecture);
+  set('admStatPending', s.pending);
+  const inq = (admData && admData.inquiry) || [];
+  const lec = (admData && admData.lecture) || [];
+  document.getElementById('admTabInqCnt').textContent = '(' + inq.length + ')';
+  document.getElementById('admTabLecCnt').textContent = '(' + lec.length + ')';
+  document.getElementById('admStatPendingCard').classList.toggle('alert', Number(s.pending) > 0);
+}
+function renderAdmin(){
+  if(!admData) return;
+  updateAdminStats();
+  admTabBtns.forEach(b => b.setAttribute('aria-selected', b.dataset.admTab === admTab ? 'true' : 'false'));
+  renderAdminList();
+}
+function admFieldRow(dl, label, value, opts){
+  const dt = document.createElement('dt'); dt.textContent = label;
+  const dd = document.createElement('dd');
+  const v = String(value == null ? '' : value);
+  if(v.trim()){
+    if(opts && opts.tel){
+      const a = document.createElement('a');
+      a.setAttribute('href', 'tel:' + v.replace(/[^0-9+]/g, ''));
+      a.textContent = v;
+      dd.appendChild(a);
+    } else {
+      dd.textContent = v;
+    }
+  } else {
+    dd.textContent = '미입력';
+    dd.classList.add('none');
+  }
+  dl.append(dt, dd);
+}
+function buildAdminCard(item, kind){
+  const card = document.createElement('article');
+  card.className = 'adm-card';
+  card.dataset.id = item.id || '';
+  card.dataset.kind = kind;
+
+  const head = document.createElement('header');
+  head.className = 'adm-card-head';
+  const badge = document.createElement('span');
+  badge.className = 'adm-badge';
+  badge.textContent = kind === 'inquiry' ? (item.inquiryType || '제작 · 대행 의뢰') : (item.kind || '단체강의');
+  const idEl = document.createElement('span');
+  idEl.className = 'adm-id';
+  idEl.textContent = item.id || '';
+  head.append(badge, idEl);
+
+  const body = document.createElement('div');
+  body.className = 'adm-card-body';
+
+  const title = document.createElement('div');
+  title.className = 'adm-card-title';
+  const nm = document.createElement('strong');
+  nm.className = 'adm-name';
+  nm.textContent = item.name || '(이름 없음)';
+  title.appendChild(nm);
+  if(kind === 'lecture' && item.who){
+    const who = document.createElement('span');
+    who.className = 'adm-who';
+    who.textContent = item.who;
+    title.appendChild(who);
+  }
+  const ts = document.createElement('span');
+  ts.className = 'adm-ts';
+  ts.textContent = item.ts || '';
+  title.appendChild(ts);
+
+  const meta = document.createElement('dl');
+  meta.className = 'adm-meta';
+  if(kind === 'inquiry'){
+    admFieldRow(meta, '전화', item.phone, { tel: true });
+    admFieldRow(meta, '사용용도', item.purpose);
+    admFieldRow(meta, '주소', item.address);
+    admFieldRow(meta, '예산', item.budget);
+  } else {
+    admFieldRow(meta, '연락처', item.phone, { tel: true });
+    admFieldRow(meta, '수업장소', item.place);
+    admFieldRow(meta, '문의내용', item.memo);
+  }
+
+  const edit = document.createElement('div');
+  edit.className = 'adm-edit';
+
+  const lbl1 = document.createElement('label');
+  lbl1.textContent = '진행상태';
+  const sel = document.createElement('select');
+  sel.className = 'ctl adm-status';
+  ADMIN_STATUSES.forEach(st => { const o = document.createElement('option'); o.value = st; o.textContent = st; sel.appendChild(o); });
+  sel.value = ADMIN_STATUSES.includes(item.status) ? item.status : '확인 대기';
+  lbl1.appendChild(sel);
+
+  const lbl2 = document.createElement('label');
+  lbl2.textContent = '관리자비고';
+  const ta = document.createElement('textarea');
+  ta.className = 'ctl adm-note';
+  ta.rows = 2;
+  ta.placeholder = '예: 1/2 전화 상담 예정';
+  ta.value = item.note || '';
+  lbl2.appendChild(ta);
+
+  const row = document.createElement('div');
+  row.className = 'adm-save-row';
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'adm-save'; btn.textContent = '저장';
+  const msg = document.createElement('span');
+  msg.className = 'adm-save-msg'; msg.setAttribute('role', 'status');
+  row.append(btn, msg);
+  btn.addEventListener('click', () => saveAdminItem(kind, item.id, sel, ta, btn, msg));
+
+  edit.append(lbl1, lbl2, row);
+  body.append(title, meta, edit);
+  card.append(head, body);
+  return card;
+}
+function renderAdminList(){
+  const list = admData ? (admTab === 'inquiry' ? admData.inquiry : admData.lecture) : [];
+  admListEl.textContent = '';
+  if(!list.length){
+    const empty = document.createElement('div');
+    empty.className = 'adm-empty';
+    empty.textContent = admTab === 'inquiry' ? '아직 접수된 제작 · 대행 의뢰가 없습니다.' : '아직 접수된 단체강의 요청이 없습니다.';
+    admListEl.appendChild(empty);
+    return;
+  }
+  list.slice().reverse().forEach(item => admListEl.appendChild(buildAdminCard(item, admTab)));
+}
+function saveAdminItem(kind, id, sel, ta, btn, msg){
+  if(!sheetEnabled()){ msg.textContent = '접수 서버가 연결되지 않았습니다.'; msg.classList.add('fail'); return; }
+  btn.disabled = true;
+  msg.classList.remove('fail');
+  msg.textContent = '저장 중…';
+  const payload = { type: 'admin_update', pin: admPin, sheet: kind === 'inquiry' ? '제작대행의뢰' : '단체강의요청',
+    id, status: sel.value, note: ta.value.trim() };
+  postSheet(payload).then(res => {
+    btn.disabled = false;
+    if(res && res.ok){
+      if(res.item){
+        const list = kind === 'inquiry' ? admData.inquiry : admData.lecture;
+        const idx = list.findIndex(x => x.id === id);
+        if(idx >= 0) list[idx] = Object.assign({}, list[idx], res.item);
+        sel.value = ADMIN_STATUSES.includes(res.item.status) ? res.item.status : sel.value;
+        ta.value = res.item.note || '';
+      }
+      if(res.summary) admData.summary = res.summary;
+      updateAdminStats();
+      msg.classList.remove('fail');
+      msg.textContent = '저장했습니다 ✓';
+    } else if(res && handleAdminError(res)){
+      /* PIN 문제·잠금은 잠금 화면으로 안내했다 */
+    } else if(res){
+      msg.textContent = (res.message || '저장하지 못했습니다.');
+      msg.classList.add('fail');
+    } else {
+      msg.textContent = '저장하지 못했습니다.';
+      msg.classList.add('fail');
+    }
+  }).catch(() => {
+    btn.disabled = false;
+    msg.textContent = '서버에 연결하지 못했습니다.';
+    msg.classList.add('fail');
+  });
+}
 </script>
 <!-- PWA(서비스 워커) 등록 — Play 스토어 패키징용 추가분. 원본 앱 동작에는 영향 없음 -->
 <script src="pwa.js" defer></script>
