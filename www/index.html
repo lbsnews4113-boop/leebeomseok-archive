@@ -474,6 +474,14 @@ img{display:block;max-width:100%}
   background:rgba(244,236,220,.06);color:var(--cream-3);box-shadow:none;border:1px dashed var(--line-soft);
   font-weight:700;font-size:14.5px;pointer-events:none;
 }
+.buybar.col{flex-direction:column;align-items:stretch;gap:8px}
+.buybar .buy.naver-sellers{
+  flex:0 0 auto;min-height:46px;padding:6px 14px;border-radius:14px;
+  font-size:13.5px;font-weight:800;letter-spacing:.005em;line-height:1.35;text-align:center;color:var(--gold-hi);
+  background:linear-gradient(180deg, rgba(201,162,94,.22), rgba(201,162,94,.08));
+  border:1px solid var(--gold);box-shadow:0 8px 20px rgba(201,162,94,.16), inset 0 1px 0 rgba(255,255,255,.10);
+}
+.buybar .buy.naver-sellers:active{transform:scale(.985)}
 .buybar .price-mini{display:none}
 .pod-note{margin:12px 20px 0;font-size:12px;color:var(--cream-3);line-height:1.55}
 
@@ -1418,6 +1426,7 @@ const BOOKS = [
    k:'에세이', date:'2026.10.26', pages:'254쪽', isbn:'9791112330178', spec:'A5 · 컬러',
    price:'20,000원', sale:'16,000원', saleNote:'저자 할인 + 첫구매 5% 적용가', status:'sale',
    cover:'assets/books/father.webp', url:'https://bookk.co.kr/bookStore/6ad7fbd0e4c448e6942db213',
+   naverUrl:'https://search.shopping.naver.com/book/catalog/62177586827',
    previews:PRE(6).map(i=>'assets/previews/father_'+i+'.webp'),
    desc:[
      '시승차 뒷좌석에 처음 카시트를 달던 밤, 계약 한 건을 아이의 분유값으로 환산하던 시절, 퇴근길 현관문 틈으로 쑥 들어오던 작은 손가락 네 개. 아이가 “아빠”라고 부르던 때, 저는 가벼운 사람이었습니다.',
@@ -1429,6 +1438,7 @@ const BOOKS = [
    k:'소설 · 추리/스릴러', date:'2026.10.08', pages:'181쪽', isbn:'9791112310712', spec:'A5 · 컬러',
    price:'18,000원', sale:'14,400원', saleNote:'저자 할인 + 첫구매 5% 적용가', status:'sale',
    cover:'assets/books/black-door.webp', url:'https://bookk.co.kr/bookStore/6abe241a7fd31bf1de6a0cb2',
+   naverUrl:'https://search.shopping.naver.com/book/catalog/61992326002',
    previews:PRE(6).map(i=>'assets/previews/black-door_'+i+'.webp'),
    desc:[
      '닫힌 문 뒤에서, 다섯 개의 침묵이 깨어난다.',
@@ -1440,6 +1450,7 @@ const BOOKS = [
    k:'소설 · 로맨스', date:'2026.09.30', pages:'195쪽', isbn:'9791112302274', spec:'A5 · 컬러',
    price:'20,000원', sale:'17,000원', saleNote:'저자 할인 적용가', status:'sale',
    cover:'assets/books/painful-love.webp', url:'https://bookk.co.kr/bookStore/6ab2646933ac4fa5b3d1726f',
+   naverUrl:'https://search.shopping.naver.com/book/catalog/61992236905',
    previews:PRE(6).map(i=>'assets/previews/painful-love_'+i+'.webp'),
    trailer:{img:'assets/trailer-painful-love.jpg', url:'https://youtube.com/shorts/el56E5Pb5As', label:'YouTube 쇼츠로 보기'},
    desc:[
@@ -1452,6 +1463,7 @@ const BOOKS = [
    k:'소설 · 해양 스릴러', date:'2026.08.20', pages:'114쪽', isbn:'9791112265487', spec:'A5 · 컬러',
    price:'17,000원', sale:'14,450원', saleNote:'저자 할인 적용가', status:'sale',
    cover:'assets/books/black-sea.webp', url:'https://bookk.co.kr/bookStore/6a7fea8364268b6866e1f2b1',
+   naverUrl:'https://search.shopping.naver.com/book/catalog/61422427788',
    previews:PRE(6).map(i=>'assets/previews/black-sea_'+i+'.webp'),
    trailer:{img:'assets/trailer-blacksea.jpg', url:'https://youtube.com/shorts/RifOewusA8s', label:'YouTube 쇼츠로 보기'},
    desc:[
@@ -1463,6 +1475,7 @@ const BOOKS = [
    k:'시집', date:'2025.07.20', pages:'114쪽', isbn:'9791112022325', spec:'46판 · 컬러',
    price:'12,000원', sale:'10,200원', saleNote:'저자 할인 적용가', status:'sale',
    cover:'assets/books/poems.webp', url:'https://bookk.co.kr/bookStore/6870ab0d4d46c9ecdf152671',
+   naverUrl:'https://search.shopping.naver.com/book/catalog/61346358580',
    previews:PRE(6).map(i=>'assets/previews/poems_'+i+'.webp'),
    desc:[
      '2022년 초판을 발행한 『사랑, 그 시작』이 2025년 컬러 개정판으로 다시 출간됐습니다.',
@@ -1492,7 +1505,7 @@ const BOOKS = [
    ]}
 ];
 
-const naverUrl = b => 'https://search.naver.com/search.naver?query=' + encodeURIComponent(b.t + ' 이범석');
+const naverSearchUrl = b => 'https://search.naver.com/search.naver?query=' + encodeURIComponent(b.t + ' 이범석');
 
 /* ───────────── 화면 전환 ───────────── */
 const screens = {home:'scr-home', sns:'scr-sns', songs:'scr-songs', books:'scr-books', detail:'scr-detail', inquiry:'scr-inquiry', lecture:'scr-lecture', admin:'scr-admin'};
@@ -1703,14 +1716,18 @@ function openBook(id){
     ['출판사', isSale ? '부크크(BOOKK)' : '—']
   ].filter(Boolean).map(([k,v]) => `<dt>${k}</dt><dd class="${k === 'ISBN' ? 'mono' : ''}">${v}</dd>`).join('');
 
+  const naverBook = isSale && b.naverUrl
+    ? `<a class="buy naver-sellers" href="${b.naverUrl}" target="_blank" rel="noopener noreferrer">인터넷 서점에서 보기 (교보·영풍·알라딘 등) ↗</a>`
+    : '';
   const buy = isSale
-    ? `<div class="buybar">
+    ? `<div class="buybar${naverBook ? ' col' : ''}">
          <a class="buy" href="${b.url}" target="_blank" rel="noopener">구매하기 (부크크) · ${b.price} ↗</a>
+         ${naverBook}
        </div>
-       <p class="pod-note">영풍문고 · 교보문고 · 알라딘 등 인터넷 서점 6곳에서 판매 중인 도서입니다. 아래 버튼은 부크크(BOOKK) 주문제작(POD) 페이지로 연결되며, 영업일 기준 2~8일 이내 제작·배송됩니다.</p>`
+       <p class="pod-note">영풍문고 · 교보문고 · 알라딘 등 인터넷 서점 6곳에서 판매 중인 도서입니다. ${b.naverUrl ? '‘구매하기’ 버튼은 부크크(BOOKK) 주문제작(POD) 페이지로 연결되며(영업일 기준 2~8일 이내 제작·배송), ‘인터넷 서점에서 보기’ 버튼은 네이버 도서에서 인터넷 서점들의 판매처를 모아 보여 줍니다.' : '아래 버튼은 부크크(BOOKK) 주문제작(POD) 페이지로 연결되며, 영업일 기준 2~8일 이내 제작·배송됩니다.'}</p>`
     : `<div class="buybar">
          <span class="buy off">${b.status === 'prep' ? '출간 준비 중' : '출간 예정'} · 구매 준비 중</span>
-         <a class="buy alt" href="${naverUrl(b)}" target="_blank" rel="noopener">네이버 검색 ↗</a>
+         <a class="buy alt" href="${naverSearchUrl(b)}" target="_blank" rel="noopener">네이버 검색 ↗</a>
        </div>
        <p class="pod-note">아직 출간 전이라 판매 링크가 없습니다. 위 버튼은 네이버 도서 검색으로 연결합니다(로그인 불필요).</p>`;
 
